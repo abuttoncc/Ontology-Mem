@@ -131,8 +131,8 @@ Every candidate gets routed first, into one of six buckets:
 ontology | fact | evidence | memory | needs_review | discard
 ```
 
-A time-bound numeric value (`BYD 2026Q1 revenue = 1502.25 CNY_100M`) goes
-to the fact route, not the ontology route. A raw quote goes to evidence.
+A time-bound numeric value (e.g. `ACME_Corp 2026Q1 revenue = 1502.25 CNY_100M`)
+goes to the fact route, not the ontology route. A raw quote goes to evidence.
 A user's stated preference goes to memory. Only stable, abstract,
 distinguishing semantics go to ontology.
 
@@ -203,8 +203,8 @@ Three storage layers, each with a defined ownership boundary:
 
 | Layer | Owns | Examples |
 |---|---|---|
-| Graph (Neo4j-style canonical) | typed concepts and relations | `NetProfit NOT_SAME_AS NetProfitAttributableToParent`, `BYD IS_A ListedCompany` |
-| Fact store (Postgres-style) | structured observations with period and unit | `BYD 2026Q1 OperatingRevenue = 1502.25 CNY_100M` |
+| Graph (Neo4j-style canonical) | typed concepts and relations | `NetProfit NOT_SAME_AS NetProfitAttributableToParent`, `ACME_Corp IS_A ListedCompany` |
+| Fact store (Postgres-style) | structured observations with period and unit | `ACME_Corp 2026Q1 OperatingRevenue = 1502.25 CNY_100M` |
 | Evidence store (pgvector-style) | raw source material and snippets | quoted filing paragraph, tool output, conversation excerpt |
 | Memory records (Postgres) | user-specific or project-specific durables | user preference, project convention, methodology |
 
