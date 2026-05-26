@@ -52,6 +52,7 @@ from .models import (
 from .pipeline import Pipeline
 from .providers.authority import DictAuthority, NullAuthority
 from .providers.ledger import ActionLedger, InMemoryActionLedger, LedgerEvent
+from .providers.sqlite import SQLiteActionLedger, SQLiteCandidateStore
 from .providers.store import CandidateStore, InMemoryCandidateStore
 
 __version__ = "0.1.0a0"
@@ -82,6 +83,8 @@ __all__ = [
     "ReviewStatus",
     "Route",
     "RouteVerdict",
+    "SQLiteActionLedger",
+    "SQLiteCandidateStore",
     "Severity",
     "TERMINAL_STATUSES",
     "Violation",

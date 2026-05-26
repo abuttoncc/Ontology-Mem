@@ -17,6 +17,7 @@ from .agent_sdk_hooks import (
 )
 from .authority import AuthorityProvider, DictAuthority, NullAuthority
 from .ledger import ActionLedger, InMemoryActionLedger, LedgerEvent
+from .sqlite import SQLiteActionLedger, SQLiteCandidateStore
 from .store import CandidateStore, InMemoryCandidateStore
 
 __all__ = [
@@ -29,6 +30,8 @@ __all__ = [
     "LedgerEvent",
     "NullAuthority",
     "PATH_OBEDIENCE_SYSTEM_PROMPT_TEMPLATE",
+    "SQLiteActionLedger",
+    "SQLiteCandidateStore",
     "agent_sdk_hooks",
     "constrain_to_dir",
     "deny_absolute_paths",
