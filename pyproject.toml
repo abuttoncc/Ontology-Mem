@@ -24,7 +24,12 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "python-dotenv>=1"]
+# LLMFallback adapter for any Anthropic-Messages-compatible endpoint
+# (official Anthropic, Bedrock, Vertex, DeepSeek, …).
+anthropic-compatible = ["anthropic>=0.30"]
+# Governance hooks for the claude-agent-sdk tool layer.
+agent-sdk = ["claude-agent-sdk>=0.2", "anthropic>=0.30"]
 
 [project.urls]
 Repository = "https://github.com/abuttoncc/Ontology-Mem"
