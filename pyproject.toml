@@ -30,6 +30,12 @@ dev = ["pytest>=8", "pytest-asyncio>=0.23", "python-dotenv>=1"]
 anthropic-compatible = ["anthropic>=0.30"]
 # Governance hooks for the claude-agent-sdk tool layer.
 agent-sdk = ["claude-agent-sdk>=0.2", "anthropic>=0.30"]
+# MCP server (python -m ontology_mem.mcp) for use by Claude Code,
+# Codex, Cursor, and any other MCP-aware agent.
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+ontology-mem-mcp = "ontology_mem.mcp.server:run_stdio"
 
 [project.urls]
 Repository = "https://github.com/abuttoncc/Ontology-Mem"
