@@ -36,3 +36,6 @@ env/
 # Build artifacts
 *.log
 *.pid
+
+# Live-test scratch (transient wiki fixtures, etc.)
+tmp/

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-mem"
+version = "0.1.0a0"
+description = "Governance for long-term agent memory — route before store, conflict-check before promote."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ontology-Mem authors" }]
+keywords = ["agent", "memory", "ontology", "governance", "knowledge-graph"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "python-dotenv>=1"]
+# LLMFallback adapter for any Anthropic-Messages-compatible endpoint
+# (official Anthropic, Bedrock, Vertex, DeepSeek, …).
+anthropic-compatible = ["anthropic>=0.30"]
+# Governance hooks for the claude-agent-sdk tool layer.
+agent-sdk = ["claude-agent-sdk>=0.2", "anthropic>=0.30"]
+# MCP server (python -m ontology_mem.mcp) for use by Claude Code,
+# Codex, Cursor, and any other MCP-aware agent.
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+ontology-mem-mcp = "ontology_mem.mcp.server:run_stdio"
+
+[project.urls]
+Repository = "https://github.com/abuttoncc/Ontology-Mem"
+
+[tool.setuptools.packages.find]
+include = ["ontology_mem*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
